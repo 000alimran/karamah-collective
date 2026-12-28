@@ -1251,3 +1251,15 @@ html[data-calm='true'] .journey-step {
   align-self: flex-start;
   width: fit-content;
 }
+@media (max-width: 600px) {
+  .chooser-option .tag {
+    display: none;
+  }
+  .hero .pattern-field::after {
+    opacity: 0.55;
+  }
+  .calm-toggle {
+    font-size: 0.75rem;
+    padding: 7px 10px;
+  }
+}
