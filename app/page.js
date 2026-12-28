@@ -67,6 +67,7 @@ export default function Home() {
               <p className="lead" style={{ marginTop: 22 }}>
                 Dignity is not only what we offer. It is how we offer it. Karamah turns care into useful action: knowledge people can understand, support they can reach, and a community they can belong to.
               </p>
+              <p className="muted" style={{ marginTop: 18 }}>Muslims have been part of Helsinki since Tatar merchants arrived in the 1860s. The first Islamic congregation in Finland was founded here in 1925.</p>
               <Link className="text-link" href="/about">Read our story</Link>
             </Reveal>
           </div>

@@ -43,24 +43,30 @@ function SoundToggle() {
 export default function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [onDark, setOnDark] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      // Over the dark arch hero on the home page, the header switches to its light-on-dark look.
+      setOnDark(window.location.pathname === '/' && window.scrollY < window.innerHeight * 2.05);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [pathname]);
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
   }, [open]);
 
   return (
-    <header className={`site-header${scrolled ? ' scrolled' : ''}`}>
+    <header className={`site-header${scrolled ? ' scrolled' : ''}${onDark ? ' on-dark' : ''}`}>
       <div className="container header-inner">
         <Link href="/" className="brand" aria-label="Karamah Collective, home">
-          <img src="/brand/logo-en-teal.png" alt="Karamah" width="150" height="22" />
+          <img className="logo-dark" src="/brand/logo-en-teal.png" alt="Karamah" width="150" height="22" />
+          <img className="logo-light" src="/brand/logo-en-ivory.png" alt="" aria-hidden="true" width="150" height="22" />
         </Link>
         <nav aria-label="Main">
           <ul className="nav-links">

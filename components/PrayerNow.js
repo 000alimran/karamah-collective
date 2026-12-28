@@ -69,14 +69,14 @@ export default function PrayerNow() {
           {state && (
             <div className="pn-seasons">
               <div>
-                <span className="pn-season">Midwinter</span>
+                <span className="pn-season"><span lang="fi">Kaamos</span> · the dark season</span>
                 <b>Maghrib at {fmt(state.x.winter.t.maghrib)}</b>
-                <span>The whole prayer day fits between {fmt(state.x.winter.t.fajr)} and {fmt(state.x.winter.t.isha)}.</span>
+                <span>On {state.x.winter.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}, all five prayers fit between {fmt(state.x.winter.t.fajr)} and {fmt(state.x.winter.t.isha)}.</span>
               </div>
               <div>
-                <span className="pn-season">Midsummer</span>
+                <span className="pn-season"><span lang="fi">Yötön yö</span> · the nightless night</span>
                 <b>Isha at {fmt(state.x.summer.t.isha)}</b>
-                <span>Fajr returns at {fmt(state.x.summer.t.fajr)}, a few hours later.</span>
+                <span>On {state.x.summer.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}, Fajr returns at {fmt(state.x.summer.t.fajr)}, after a night that barely gets dark.</span>
               </div>
             </div>
           )}
@@ -84,7 +84,7 @@ export default function PrayerNow() {
         </div>
       </div>
       <div className="container">
-        <p className="pn-lead">Faith in Finland follows a sky that swings from long nights to white nights. Karamah is built for life here, at every hour<span className="pn">.</span></p>
+        <p className="pn-lead">Faith in Finland follows a sky that swings from <span lang="fi">kaamos</span> to the nightless night. Karamah is built for life here, at every hour<span className="pn">.</span></p>
       </div>
     </section>
   );

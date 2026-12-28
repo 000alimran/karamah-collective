@@ -3,7 +3,7 @@ import ValueTiles from '@/components/ValueTiles';
 import SmartLink from '@/components/SmartLink';
 import SplitReveal from '@/components/SplitReveal';
 import { ArchFrame, ArchRow, Ar } from '@/components/Arch';
-import { focusAreas, photos, principles, site } from '@/lib/content';
+import { focusAreas, history, photos, principles, site } from '@/lib/content';
 
 export const metadata = { title: 'About', description: 'Who we are and what guides Karamah Collective.' };
 
@@ -52,6 +52,31 @@ export default function About() {
             <SplitReveal as="h2" lines={[<>What we stand for<span className="pn">.</span></>]} />
           </div>
           <ValueTiles />
+        </div>
+      </section>
+
+      <section className="section history" aria-labelledby="history-title">
+        <div className="container">
+          <Reveal style={{ maxWidth: 760, marginBottom: 40 }}>
+            <p className="eyebrow">A long story in Finland</p>
+            <h2 id="history-title">Muslims have been part of Helsinki for <em>more than a century</em><span className="pn">.</span></h2>
+            <p className="lead">Karamah is new. The community it serves is not. Finland’s Tatar Muslims, one of the oldest Muslim communities in the Nordic countries, laid the first foundations.</p>
+          </Reveal>
+          <ol className="timeline">
+            {history.items.map((h, i) => (
+              <Reveal as="li" key={h.when} delay={i * 0.08}>
+                <span className="tl-arch" aria-hidden="true" />
+                <b>{h.when}</b>
+                <p>{h.text}</p>
+              </Reveal>
+            ))}
+            <Reveal as="li" delay={0.35} className="tl-now">
+              <span className="tl-arch" aria-hidden="true" />
+              <b>Today</b>
+              <p>More than 28,000 people are registered members of an Islamic community in Finland, and many more are not. Karamah works for all of them.</p>
+            </Reveal>
+          </ol>
+          <p className="stat-source dark-source">Source: <a href={history.sourceUrl} target="_blank" rel="noopener noreferrer">{history.source}</a> Registered members: Statistics Finland, table 11rx, 31 Dec 2025.</p>
         </div>
       </section>
 

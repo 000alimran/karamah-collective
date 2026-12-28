@@ -2,6 +2,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import ArchField from './ArchField';
+import Snow from './Snow';
+import Aurora from './Aurora';
+import { now } from '@/lib/prayer';
 import Magnetic from './Magnetic';
 import SmartLink from './SmartLink';
 import { useCalm } from './CalmProvider';
@@ -18,6 +21,7 @@ export default function ArchHero() {
     const on = () => setNarrow(mq.matches);
     on();
     mq.addEventListener('change', on);
+    document.documentElement.dataset.period = String(now().period);
     return () => mq.removeEventListener('change', on);
   }, []);
 
@@ -39,7 +43,9 @@ export default function ArchHero() {
   return (
     <section className="ahero dark" ref={ref} style={calm ? { height: 'auto' } : undefined} aria-label="Dignity at every step">
       <div className="ahero-stage" style={calm ? { position: 'relative' } : undefined}>
+        <Aurora className="aurora-hero" />
         <ArchField />
+        <Snow />
         <motion.div
           className="ahero-window"
           style={calm ? undefined : { width, height, x, y, borderTopLeftRadius: radius, borderTopRightRadius: radius }}
@@ -55,6 +61,9 @@ export default function ArchHero() {
         </motion.div>
 
         <motion.div className="container ahero-intro" style={calm ? undefined : { opacity: introOpacity, y: introY }}>
+          <motion.p className="greet" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.8 }}>
+            <span lang="fi">Tervetuloa</span> <i>·</i> <span lang="ar" dir="rtl" className="ar">أهلاً وسهلاً</span> <i>·</i> <span>Welcome</span>
+          </motion.p>
           <motion.p className="eyebrow" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.8 }}>
             Community support for Muslims in Finland
           </motion.p>

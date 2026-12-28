@@ -8,6 +8,7 @@ import Arrow from './Arrow';
 import { scenesBySlug } from './Scenes';
 import { Ar, archPath } from './Arch';
 import { now as nowInHelsinki } from '@/lib/prayer';
+import Aurora from './Aurora';
 
 // "Dignity at every step." One day, from Fajr to Isha. The sky changes as you scroll;
 // each part of the day introduces one program. The day ends at night with the Janazah Initiative.
@@ -23,6 +24,28 @@ const SUN = ['#F1DCCB', '#FFF6DD', '#E8E6D6', '#F9F8F2'];
 const HILL_A = ['#2B4C5E', '#A8C8CA', '#0A4752', '#0B3A3F'];
 const HILL_B = ['#183647', '#7FAAB0', '#06333B', '#062226'];
 const INK = ['#F9F8F2', '#072D31', '#F9F8F2', '#F9F8F2'];
+
+// A Finnish treeline: spruce and pine with a few birches, then the shore of a lake.
+const rnd = (i, n) => { const x = Math.sin(i * 91.7 + n * 47.3) * 43758.5453; return x - Math.floor(x); };
+const FOREST = (() => {
+  let d = '';
+  let x = -10;
+  let i = 0;
+  while (x < 1460) {
+    const h = 34 + rnd(i, 1) * 58;
+    const w = 9 + rnd(i, 2) * 9;
+    const base = 214 + Math.sin(x / 210) * 10;
+    if (rnd(i, 3) < 0.16) {
+      d += `M${x - 1.5} ${base} L${x - 1.5} ${base - h * 1.05} L${x + 1.5} ${base - h * 1.05} L${x + 1.5} ${base} Z `;
+      d += `M${x} ${base - h * 1.05} m${-w * 0.9} ${h * 0.25} a${w * 0.9} ${h * 0.32} 0 1 1 ${w * 1.8} 0 a${w * 0.9} ${h * 0.32} 0 1 1 ${-w * 1.8} 0 `;
+    } else {
+      d += `M${x - w} ${base} L${x - w * 0.55} ${base - h * 0.42} L${x - w * 0.8} ${base - h * 0.42} L${x - w * 0.35} ${base - h * 0.72} L${x - w * 0.55} ${base - h * 0.72} L${x} ${base - h} L${x + w * 0.55} ${base - h * 0.72} L${x + w * 0.35} ${base - h * 0.72} L${x + w * 0.8} ${base - h * 0.42} L${x + w * 0.55} ${base - h * 0.42} L${x + w} ${base} Z `;
+    }
+    x += w * 1.1 + rnd(i, 4) * 16;
+    i += 1;
+  }
+  return d;
+})();
 
 const STARS = Array.from({ length: 60 }, (_, i) => {
   const r = (n) => {
@@ -75,6 +98,7 @@ export default function DayJourney() {
   const hillB = useTransform(p, RANGE, hold(HILL_B));
   const ink = useTransform(p, RANGE, hold(INK));
   const starOpacity = useTransform(p, RANGE, hold([0.55, 0, 0.12, 1]));
+  const auroraOpacity = useTransform(p, RANGE, hold([0, 0, 0, 1]));
   const [narrow, setNarrow] = useState(false);
   const [live, setLive] = useState(null);
   useEffect(() => {
@@ -105,15 +129,21 @@ export default function DayJourney() {
   return (
     <section className="day" ref={ref} aria-label="Dignity at every step: one day with Karamah">
       <motion.div className="day-sticky" style={{ background: bg, color: ink }}>
+        <motion.div className="day-aurora" style={{ opacity: auroraOpacity }}><Aurora /></motion.div>
         <motion.div className="day-stars" style={{ opacity: starOpacity }} aria-hidden="true">
           {STARS.map((st, i) => (
             <span key={i} style={{ left: `${st.left}%`, top: `${st.top}%`, width: st.size, height: st.size, animationDelay: `${st.delay}s` }} />
           ))}
         </motion.div>
         <motion.div className="day-sun" style={{ x: sunX, y: sunY, background: sun, boxShadow: glow }} aria-hidden="true" />
-        <svg className="day-hills" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
-          <motion.path d="M0 200 C 240 120, 420 180, 640 150 S 1060 90, 1440 160 L1440 320 L0 320Z" style={{ fill: hillA }} />
-          <motion.path d="M0 260 C 300 200, 520 250, 760 220 S 1200 190, 1440 230 L1440 320 L0 320Z" style={{ fill: hillB }} />
+        <svg className="day-hills" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <motion.path d="M0 200 C 240 150, 420 190, 640 170 S 1060 130, 1440 180 L1440 320 L0 320Z" style={{ fill: hillA, opacity: 0.55 }} />
+          <motion.path d={FOREST} style={{ fill: hillA }} />
+          <motion.path d="M0 212 C 300 206, 700 220, 1440 210 L1440 320 L0 320Z" style={{ fill: hillA }} />
+          <motion.path d="M0 236 L1440 236 L1440 320 L0 320Z" style={{ fill: hillB }} />
+          <g className="day-shore" stroke="currentColor" strokeWidth="1.2" opacity="0.22">
+            <line x1="120" y1="252" x2="360" y2="252" /><line x1="520" y1="266" x2="680" y2="266" /><line x1="860" y1="250" x2="1180" y2="250" /><line x1="300" y1="284" x2="420" y2="284" /><line x1="1000" y1="292" x2="1300" y2="292" />
+          </g>
         </svg>
         <div className="day-content">
           <div className="day-copy">
