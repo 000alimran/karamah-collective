@@ -44,9 +44,9 @@ export default function MapDemo() {
           {shown.map((p, i) => (
             <motion.span
               key={p.id}
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0, opacity: 0 }}
+              initial={{ scale: 0, opacity: 0, rotate: -45 }}
+              animate={{ scale: 1, opacity: 1, rotate: -45 }}
+              exit={{ scale: 0, opacity: 0, rotate: -45 }}
               transition={{ duration: 0.35, delay: i * 0.012 }}
               style={{
                 position: 'absolute',
@@ -57,7 +57,6 @@ export default function MapDemo() {
                 marginLeft: -6,
                 marginTop: -6,
                 borderRadius: '50% 50% 50% 0',
-                transform: 'rotate(-45deg)',
                 background: COLORS[p.cat],
                 boxShadow: '0 0 0 5px rgba(249,248,242,0.08)',
               }}
