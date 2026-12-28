@@ -9,7 +9,7 @@ import { scenesBySlug } from './Scenes';
 
 // "Dignity at every step." One day, from Fajr to Isha. The sky changes as you scroll;
 // each part of the day introduces one program. The day ends at night with the Janazah Initiative.
-const STOPS = [0, 0.33, 0.66, 1];
+const STOPS = [0.1, 0.37, 0.63, 0.9];
 const SKY_TOP = ['#E7CFCB', '#CFE4EC', '#EED7BF', '#140F2F'];
 const SKY_BOTTOM = ['#F6E2CC', '#F5F1E7', '#E6C3AE', '#072D31'];
 const SUN = ['#F3B48A', '#FFF0C9', '#F1B877', '#F9F8F2'];
@@ -66,10 +66,10 @@ export default function DayJourney() {
   const glow = useTransform(sun, (c) => `0 0 80px 30px ${c}66, 0 0 0 18px ${c}22`);
   const hillA = useTransform(p, STOPS, HILL_A);
   const hillB = useTransform(p, STOPS, HILL_B);
-  const ink = useTransform(p, [0, 0.72, 0.86, 1], [INK[0], INK[1], INK[3], INK[3]]);
-  const starOpacity = useTransform(p, [0.7, 0.92], [0, 1]);
-  const sunX = useTransform(p, (v) => `calc(${8 + v * 74}vw)`);
-  const sunY = useTransform(p, (v) => `calc(${62 - Math.sin(Math.PI * Math.min(v, 0.999)) * 46}vh)`);
+  const ink = useTransform(p, [0, 0.7, 0.78, 1], [INK[0], INK[1], INK[3], INK[3]]);
+  const starOpacity = useTransform(p, [0.68, 0.85], [0, 1]);
+  const sunX = useTransform(p, (v) => `calc(${48 + v * 38}vw)`);
+  const sunY = useTransform(p, (v) => `calc(${74 - Math.sin(Math.PI * Math.min(v, 0.5)) * 56}vh)`);
 
   useMotionValueEvent(scrollYProgress, 'change', (v) => {
     setIndex(Math.min(journey.length - 1, Math.floor(v * journey.length)));
