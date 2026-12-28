@@ -1,0 +1,38 @@
+import { Plus_Jakarta_Sans, Space_Grotesk } from 'next/font/google';
+import './globals.css';
+import CalmProvider from '@/components/CalmProvider';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+import { site } from '@/lib/content';
+
+const display = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['500', '600', '700', '800'], variable: '--font-display', display: 'swap' });
+const body = Space_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-body', display: 'swap' });
+
+// Preview build: keep it out of search engines until launch on the real domain.
+const IS_PREVIEW = process.env.NEXT_PUBLIC_SITE_LIVE !== 'true';
+
+export const metadata = {
+  metadataBase: new URL('https://karamahcollective.com'),
+  title: { default: `${site.name} · ${site.tagline}`, template: `%s · ${site.name}` },
+  description: site.description,
+  openGraph: { title: site.name, description: site.description, type: 'website', siteName: site.name },
+  robots: IS_PREVIEW ? { index: false, follow: false } : { index: true, follow: true },
+};
+
+export const viewport = { themeColor: '#072D31' };
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en" className={`${display.variable} ${body.variable}`} data-calm="false">
+      <body>
+        <a href="#main" className="skip-link">Skip to content</a>
+        <CalmProvider>
+          {IS_PREVIEW && <div className="preview-ribbon">Preview of the new Karamah Collective website</div>}
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+        </CalmProvider>
+      </body>
+    </html>
+  );
+}
