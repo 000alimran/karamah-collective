@@ -66,13 +66,17 @@ export default function DayJourney() {
   const glow = useTransform(sun, (c) => `0 0 80px 30px ${c}66, 0 0 0 18px ${c}22`);
   const hillA = useTransform(p, STOPS, HILL_A);
   const hillB = useTransform(p, STOPS, HILL_B);
-  const ink = useTransform(p, [0, 0.7, 0.78, 1], [INK[0], INK[1], INK[3], INK[3]]);
-  const starOpacity = useTransform(p, [0.68, 0.85], [0, 1]);
+  const ink = useTransform(p, [0, 0.74, 0.79, 1], [INK[0], INK[1], INK[3], INK[3]]);
+  const starOpacity = useTransform(p, [0.72, 0.86], [0, 1]);
   const sunX = useTransform(p, (v) => `calc(${48 + v * 38}vw)`);
   const sunY = useTransform(p, (v) => `calc(${74 - Math.sin(Math.PI * Math.min(v, 0.5)) * 56}vh)`);
 
-  useMotionValueEvent(scrollYProgress, 'change', (v) => {
-    setIndex(Math.min(journey.length - 1, Math.floor(v * journey.length)));
+  // Switch the words at the midpoints between the sky stops, using the same
+  // smoothed value as the colours so text and sky always agree.
+  useMotionValueEvent(p, 'change', (v) => {
+    let next = 0;
+    for (let i = 1; i < STOPS.length; i++) if (v >= (STOPS[i - 1] + STOPS[i]) / 2) next = i;
+    setIndex((cur) => (cur === next ? cur : next));
   });
 
   if (calm) return <StaticDay />;
@@ -99,7 +103,7 @@ export default function DayJourney() {
                   style={{ gridArea: '1 / 1', pointerEvents: i === index ? 'auto' : 'none' }}
                   initial={false}
                   animate={{ opacity: i === index ? 1 : 0, y: i === index ? 0 : i < index ? -24 : 30 }}
-                  transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                  transition={i === index ? { duration: 0.55, delay: 0.22, ease: [0.22, 1, 0.36, 1] } : { duration: 0.2, ease: 'easeIn' }}
                   aria-hidden={i !== index}
                 >
                   <div className="day-time">{st.time}</div>
@@ -124,7 +128,7 @@ export default function DayJourney() {
                   style={{ gridArea: '1 / 1' }}
                   initial={false}
                   animate={{ opacity: i === index ? 1 : 0, scale: i === index ? 1 : 0.92, rotate: i === index ? 0 : -3 }}
-                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                  transition={i === index ? { duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] } : { duration: 0.22, ease: 'easeIn' }}
                   aria-hidden={i !== index}
                 >
                   <Sc />
