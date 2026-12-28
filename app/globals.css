@@ -192,8 +192,8 @@ svg {
 .split-line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.1em;
-  margin-bottom: -0.1em;
+  padding-bottom: 0.24em;
+  margin-bottom: -0.24em;
 }
 .split-line > span {
   display: inline-block;

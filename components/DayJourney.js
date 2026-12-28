@@ -10,6 +10,10 @@ import { scenesBySlug } from './Scenes';
 // "Dignity at every step." One day, from Fajr to Isha. The sky changes as you scroll;
 // each part of the day introduces one program. The day ends at night with the Janazah Initiative.
 const STOPS = [0.1, 0.37, 0.63, 0.9];
+// Each time of day holds its colours for a while, then changes quickly at the
+// same point the words change, so no muddy in-between sky lingers.
+const RANGE = [0, 0.2, 0.27, 0.46, 0.54, 0.73, 0.8, 1];
+const hold = (a) => [a[0], a[0], a[1], a[1], a[2], a[2], a[3], a[3]];
 const SKY_TOP = ['#E7CFCB', '#CFE4EC', '#EED7BF', '#140F2F'];
 const SKY_BOTTOM = ['#F6E2CC', '#F5F1E7', '#E6C3AE', '#072D31'];
 const SUN = ['#F3B48A', '#FFF0C9', '#F1B877', '#F9F8F2'];
@@ -59,15 +63,15 @@ export default function DayJourney() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
   const p = useSpring(scrollYProgress, { stiffness: 80, damping: 22, mass: 0.5 });
 
-  const top = useTransform(p, STOPS, SKY_TOP);
-  const bottom = useTransform(p, STOPS, SKY_BOTTOM);
+  const top = useTransform(p, RANGE, hold(SKY_TOP));
+  const bottom = useTransform(p, RANGE, hold(SKY_BOTTOM));
   const bg = useTransform([top, bottom], ([a, b]) => `linear-gradient(180deg, ${a} 0%, ${b} 100%)`);
-  const sun = useTransform(p, STOPS, SUN);
+  const sun = useTransform(p, RANGE, hold(SUN));
   const glow = useTransform(sun, (c) => `0 0 80px 30px ${c}66, 0 0 0 18px ${c}22`);
-  const hillA = useTransform(p, STOPS, HILL_A);
-  const hillB = useTransform(p, STOPS, HILL_B);
-  const ink = useTransform(p, [0, 0.74, 0.79, 1], [INK[0], INK[1], INK[3], INK[3]]);
-  const starOpacity = useTransform(p, [0.72, 0.86], [0, 1]);
+  const hillA = useTransform(p, RANGE, hold(HILL_A));
+  const hillB = useTransform(p, RANGE, hold(HILL_B));
+  const ink = useTransform(p, [0, 0.73, 0.79, 1], [INK[0], INK[1], INK[3], INK[3]]);
+  const starOpacity = useTransform(p, [0.73, 0.82], [0, 1]);
   const sunX = useTransform(p, (v) => `calc(${48 + v * 38}vw)`);
   const sunY = useTransform(p, (v) => `calc(${74 - Math.sin(Math.PI * Math.min(v, 0.5)) * 56}vh)`);
 
