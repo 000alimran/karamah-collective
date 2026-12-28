@@ -1,7 +1,7 @@
 'use client';
 import { useRef, useState } from 'react';
 import Link from 'next/link';
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring, useTransform } from 'framer-motion';
+import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from 'framer-motion';
 import { journey } from '@/lib/content';
 import { useCalm } from './CalmProvider';
 import Arrow from './Arrow';
@@ -77,9 +77,6 @@ export default function DayJourney() {
 
   if (calm) return <StaticDay />;
 
-  const s = journey[index];
-  const Scene = scenesBySlug[s.slug];
-
   return (
     <section className="day" ref={ref} aria-label="Dignity at every step: one day with Karamah">
       <motion.div className="day-sticky" style={{ background: bg, color: ink }}>
@@ -95,38 +92,46 @@ export default function DayJourney() {
         </svg>
         <div className="day-content">
           <div className="day-copy">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={s.step}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -24 }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <div className="day-time">{s.time}</div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-                <Link className="day-pill" href={s.href}>
-                  <span>{s.program}</span> <Arrow />
-                </Link>
-              </motion.div>
-            </AnimatePresence>
+            <div style={{ display: 'grid' }}>
+              {journey.map((st, i) => (
+                <motion.div
+                  key={st.step}
+                  style={{ gridArea: '1 / 1', pointerEvents: i === index ? 'auto' : 'none' }}
+                  initial={false}
+                  animate={{ opacity: i === index ? 1 : 0, y: i === index ? 0 : i < index ? -24 : 30 }}
+                  transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                  aria-hidden={i !== index}
+                >
+                  <div className="day-time">{st.time}</div>
+                  <h3>{st.title}</h3>
+                  <p>{st.text}</p>
+                  <Link className="day-pill" href={st.href} tabIndex={i === index ? 0 : -1}>
+                    <span>{st.program}</span> <Arrow />
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
             <div className="day-progress" aria-hidden="true">
               {journey.map((j, i) => <span key={j.step} className={i <= index ? 'on' : ''} />)}
             </div>
           </div>
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={s.slug}
-              className="day-scene"
-              initial={{ opacity: 0, scale: 0.92, rotate: -3 }}
-              animate={{ opacity: 1, scale: 1, rotate: 0 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <Scene />
-            </motion.div>
-          </AnimatePresence>
+          <div className="day-scene" style={{ display: 'grid' }}>
+            {journey.map((st, i) => {
+              const Sc = scenesBySlug[st.slug];
+              return (
+                <motion.div
+                  key={st.slug}
+                  style={{ gridArea: '1 / 1' }}
+                  initial={false}
+                  animate={{ opacity: i === index ? 1 : 0, scale: i === index ? 1 : 0.92, rotate: i === index ? 0 : -3 }}
+                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                  aria-hidden={i !== index}
+                >
+                  <Sc />
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </motion.div>
     </section>
