@@ -50,7 +50,7 @@ export default function ParticleLogo({ src = '/brand/logo-ar-teal.png' }) {
       const octx = off.getContext('2d');
       octx.drawImage(img, 0, 0, off.width, off.height);
       const data = octx.getImageData(0, 0, off.width, off.height).data;
-      const step = mobile ? 4 : 5;
+      const step = 4;
       const next = [];
       for (let y = 0; y < off.height; y += step) {
         for (let x = 0; x < off.width; x += step) {
