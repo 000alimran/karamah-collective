@@ -1,4 +1,3 @@
-import PatternField from '@/components/PatternField';
 import Reveal from '@/components/Reveal';
 import ValueTiles from '@/components/ValueTiles';
 import SmartLink from '@/components/SmartLink';
@@ -9,8 +8,8 @@ export const metadata = { title: 'About', description: 'Who we are and what guid
 export default function About() {
   return (
     <>
-      <section className="page-hero dark">
-        <PatternField />
+      <section className="page-hero">
+
         <div className="container">
           <Reveal>
             <p className="eyebrow">About Karamah Collective</p>

@@ -1,0 +1,134 @@
+'use client';
+import { useRef, useState } from 'react';
+import Link from 'next/link';
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring, useTransform } from 'framer-motion';
+import { journey } from '@/lib/content';
+import { useCalm } from './CalmProvider';
+import Arrow from './Arrow';
+import { scenesBySlug } from './Scenes';
+
+// "Dignity at every step." One day, from Fajr to Isha. The sky changes as you scroll;
+// each part of the day introduces one program. The day ends at night with the Janazah Initiative.
+const STOPS = [0, 0.33, 0.66, 1];
+const SKY_TOP = ['#E7CFCB', '#CFE4EC', '#EED7BF', '#140F2F'];
+const SKY_BOTTOM = ['#F6E2CC', '#F5F1E7', '#E6C3AE', '#072D31'];
+const SUN = ['#F3B48A', '#FFF0C9', '#F1B877', '#F9F8F2'];
+const HILL_A = ['#C8D6D5', '#A8C8CA', '#B3A79A', '#0B3A3F'];
+const HILL_B = ['#A6C0C1', '#7FAAB0', '#8E8276', '#062226'];
+const INK = ['#072D31', '#072D31', '#072D31', '#F9F8F2'];
+
+const STARS = Array.from({ length: 60 }, (_, i) => {
+  const r = (n) => {
+    const x = Math.sin(i * 127.1 + n * 311.7) * 43758.5453;
+    return x - Math.floor(x);
+  };
+  return { left: r(1) * 100, top: r(2) * 60, delay: r(3) * 3, size: 1 + r(4) * 2 };
+});
+
+function StaticDay() {
+  return (
+    <section className="section" aria-labelledby="day-title">
+      <div className="container">
+        <p className="eyebrow">Dignity at every step</p>
+        <h2 id="day-title">From Fajr to Isha, we are there.</h2>
+        <div className="day-static">
+          {journey.map((s) => {
+            const Scene = scenesBySlug[s.slug];
+            return (
+              <div className="day-item" key={s.step}>
+                <div>
+                  <div className="day-time">{s.time}</div>
+                  <h3 style={{ fontSize: '2.2rem' }}>{s.title}</h3>
+                  <p className="muted">{s.text}</p>
+                  <Link className="text-link" href={s.href}>{s.program}</Link>
+                </div>
+                <div style={{ color: 'var(--cyan)' }}><Scene /></div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function DayJourney() {
+  const ref = useRef(null);
+  const { calm } = useCalm();
+  const [index, setIndex] = useState(0);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+  const p = useSpring(scrollYProgress, { stiffness: 80, damping: 22, mass: 0.5 });
+
+  const top = useTransform(p, STOPS, SKY_TOP);
+  const bottom = useTransform(p, STOPS, SKY_BOTTOM);
+  const bg = useTransform([top, bottom], ([a, b]) => `linear-gradient(180deg, ${a} 0%, ${b} 100%)`);
+  const sun = useTransform(p, STOPS, SUN);
+  const glow = useTransform(sun, (c) => `0 0 80px 30px ${c}66, 0 0 0 18px ${c}22`);
+  const hillA = useTransform(p, STOPS, HILL_A);
+  const hillB = useTransform(p, STOPS, HILL_B);
+  const ink = useTransform(p, [0, 0.72, 0.86, 1], [INK[0], INK[1], INK[3], INK[3]]);
+  const starOpacity = useTransform(p, [0.7, 0.92], [0, 1]);
+  const sunX = useTransform(p, (v) => `calc(${8 + v * 74}vw)`);
+  const sunY = useTransform(p, (v) => `calc(${62 - Math.sin(Math.PI * Math.min(v, 0.999)) * 46}vh)`);
+
+  useMotionValueEvent(scrollYProgress, 'change', (v) => {
+    setIndex(Math.min(journey.length - 1, Math.floor(v * journey.length)));
+  });
+
+  if (calm) return <StaticDay />;
+
+  const s = journey[index];
+  const Scene = scenesBySlug[s.slug];
+
+  return (
+    <section className="day" ref={ref} aria-label="Dignity at every step: one day with Karamah">
+      <motion.div className="day-sticky" style={{ background: bg, color: ink }}>
+        <motion.div className="day-stars" style={{ opacity: starOpacity }} aria-hidden="true">
+          {STARS.map((st, i) => (
+            <span key={i} style={{ left: `${st.left}%`, top: `${st.top}%`, width: st.size, height: st.size, animationDelay: `${st.delay}s` }} />
+          ))}
+        </motion.div>
+        <motion.div className="day-sun" style={{ x: sunX, y: sunY, background: sun, boxShadow: glow }} aria-hidden="true" />
+        <svg className="day-hills" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+          <motion.path d="M0 200 C 240 120, 420 180, 640 150 S 1060 90, 1440 160 L1440 320 L0 320Z" style={{ fill: hillA }} />
+          <motion.path d="M0 260 C 300 200, 520 250, 760 220 S 1200 190, 1440 230 L1440 320 L0 320Z" style={{ fill: hillB }} />
+        </svg>
+        <div className="day-content">
+          <div className="day-copy">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={s.step}
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -24 }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div className="day-time">{s.time}</div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+                <Link className="day-pill" href={s.href}>
+                  <span>{s.program}</span> <Arrow />
+                </Link>
+              </motion.div>
+            </AnimatePresence>
+            <div className="day-progress" aria-hidden="true">
+              {journey.map((j, i) => <span key={j.step} className={i <= index ? 'on' : ''} />)}
+            </div>
+          </div>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={s.slug}
+              className="day-scene"
+              initial={{ opacity: 0, scale: 0.92, rotate: -3 }}
+              animate={{ opacity: 1, scale: 1, rotate: 0 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Scene />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </motion.div>
+    </section>
+  );
+}

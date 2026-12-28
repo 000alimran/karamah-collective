@@ -5,7 +5,7 @@ export const metadata = { title: 'Privacy', description: 'How Karamah Collective
 export default function Privacy() {
   return (
     <>
-      <section className="page-hero dark">
+      <section className="page-hero">
         <div className="container">
           <p className="eyebrow">Privacy</p>
           <h1>Privacy policy</h1>

@@ -2,7 +2,7 @@ import SmartLink from '@/components/SmartLink';
 
 export default function NotFound() {
   return (
-    <section className="page-hero dark" style={{ minHeight: '70vh' }}>
+    <section className="page-hero" style={{ minHeight: '70vh' }}>
       <div className="container">
         <p className="eyebrow">Page not found</p>
         <h1>This step does not lead anywhere.</h1>

@@ -1,11 +1,14 @@
 import { Plus_Jakarta_Sans, Space_Grotesk } from 'next/font/google';
 import './globals.css';
 import CalmProvider from '@/components/CalmProvider';
+import SoundProvider from '@/components/SoundProvider';
+import SmoothScroll from '@/components/SmoothScroll';
+import Cursor from '@/components/Cursor';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { site } from '@/lib/content';
 
-const display = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['500', '600', '700', '800'], variable: '--font-display', display: 'swap' });
+const display = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['500', '600', '700', '800'], style: ['normal', 'italic'], variable: '--font-display', display: 'swap' });
 const body = Space_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-body', display: 'swap' });
 
 // Preview build: keep it out of search engines until launch on the real domain.
@@ -19,7 +22,7 @@ export const metadata = {
   robots: IS_PREVIEW ? { index: false, follow: false } : { index: true, follow: true },
 };
 
-export const viewport = { themeColor: '#072D31' };
+export const viewport = { themeColor: '#F8F4EC' };
 
 export default function RootLayout({ children }) {
   return (
@@ -27,10 +30,14 @@ export default function RootLayout({ children }) {
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
         <CalmProvider>
-          {IS_PREVIEW && <div className="preview-ribbon">Preview of the new Karamah Collective website</div>}
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
+          <SoundProvider>
+            <SmoothScroll />
+            <Cursor />
+            {IS_PREVIEW && <div className="preview-ribbon">Preview of the new Karamah Collective website</div>}
+            <Header />
+            <main id="main">{children}</main>
+            <Footer />
+          </SoundProvider>
         </CalmProvider>
       </body>
     </html>

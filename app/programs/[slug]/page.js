@@ -1,9 +1,10 @@
 import { notFound } from 'next/navigation';
-import PatternField from '@/components/PatternField';
 import Reveal from '@/components/Reveal';
 import SmartLink from '@/components/SmartLink';
 import Counter from '@/components/Counter';
 import MapDemo from '@/components/MapDemo';
+import SplitReveal from '@/components/SplitReveal';
+import { scenesBySlug } from '@/components/Scenes';
 import { programs } from '@/lib/content';
 
 export function generateStaticParams() {
@@ -46,7 +47,7 @@ function Janazah({ p }) {
         </div>
       </section>
 
-      <section className="section indigo">
+      <section className="section dark" style={{ background: 'linear-gradient(180deg, var(--indigo), var(--ink))' }}>
         <div className="container">
           <Reveal style={{ maxWidth: 720, marginBottom: 40 }}>
             <p className="eyebrow">The context in Finland</p>
@@ -134,17 +135,22 @@ export default async function ProgramPage({ params }) {
   const { slug } = await params;
   const p = programs[slug];
   if (!p) notFound();
+  const Scene = scenesBySlug[slug];
 
   return (
     <>
-      <section className={`page-hero dark${p.calm ? ' calm' : ''}`}>
-        {!p.calm && <PatternField />}
-        <div className="container">
-          <Reveal>
-            <p className="eyebrow">{p.kicker}</p>
-            <h1>{p.name}</h1>
-            <p className="lead" style={{ marginBottom: 30 }}>{p.lead}</p>
-            <Ctas items={p.ctas} />
+      <section className={`page-hero${p.calm ? ' calm' : ''}`}>
+        <div className="container page-hero-grid">
+          <div>
+            <Reveal><p className="eyebrow">{p.kicker}</p></Reveal>
+            <SplitReveal as="h1" immediate delay={0.1} lines={[p.name]} />
+            <Reveal delay={0.3}>
+              <p className="lead" style={{ marginBottom: 32 }}>{p.lead}</p>
+              <Ctas items={p.ctas} />
+            </Reveal>
+          </div>
+          <Reveal delay={0.2} className="scene" style={{ color: 'var(--cyan)' }}>
+            <Scene />
           </Reveal>
         </div>
       </section>
@@ -169,7 +175,7 @@ export default async function ProgramPage({ params }) {
 
       {slug === 'fajr-journal-club' && (
         <>
-          <section className="section dawn">
+          <section className="section" style={{ background: 'linear-gradient(180deg, var(--paper), var(--peach) 55%, var(--sky))' }}>
             <div className="container" style={{ maxWidth: 820, textAlign: 'center' }}>
               <Reveal>
                 <p className="eyebrow" style={{ justifyContent: 'center' }}>Fajr means dawn</p>
@@ -208,7 +214,7 @@ export default async function ProgramPage({ params }) {
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">
           <Reveal className="cta-band dark">
-            {!p.calm && <PatternField />}
+            <img className="kaaf-bg" src="/brand/kaaf-ivory.png" alt="" aria-hidden="true" />
             <h2 style={{ maxWidth: '20ch' }}>{p.calm ? 'We are here when you need us.' : 'Ready to take the next step?'}</h2>
             <p className="lead" style={{ marginBottom: 26 }}>
               {p.calm ? 'Reach out in your own words. We will listen first and help you understand your options.' : 'Get in touch and we will point you to the right people.'}

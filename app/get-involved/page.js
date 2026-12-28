@@ -1,4 +1,3 @@
-import PatternField from '@/components/PatternField';
 import Reveal from '@/components/Reveal';
 import SmartLink from '@/components/SmartLink';
 
@@ -14,8 +13,8 @@ const WAYS = [
 export default function GetInvolved() {
   return (
     <>
-      <section className="page-hero dark">
-        <PatternField />
+      <section className="page-hero">
+
         <div className="container">
           <Reveal>
             <p className="eyebrow">Get involved</p>

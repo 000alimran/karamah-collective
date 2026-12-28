@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer-top">
           <div>
-            <p className="footer-tagline">Dignity at every step.</p>
+            <p className="footer-tagline">Dignity at <em>every</em> step.</p>
             <p className="muted" style={{ maxWidth: '40ch' }}>
               Community-powered support for Muslims in Finland. Clear information, practical guidance and compassionate connections.
             </p>
