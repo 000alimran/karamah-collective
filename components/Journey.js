@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion';
 import { journey } from '@/lib/content';
 import Arrow from './Arrow';
 
@@ -12,7 +12,16 @@ export default function Journey() {
   const [active, setActive] = useState(0);
   const { scrollYProgress } = useScroll({ target: trackRef, offset: ['start 70%', 'end 80%'] });
   const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.4 });
-  const dotY = useTransform(progress, [0, 1], ['2%', '98%']);
+  const pathRef = useRef(null);
+  const [dot, setDot] = useState({ x: 50, y: 0 });
+
+  // Keep the dot exactly on the line as it draws
+  useMotionValueEvent(progress, 'change', (v) => {
+    const path = pathRef.current;
+    if (!path) return;
+    const pt = path.getPointAtLength(path.getTotalLength() * Math.min(1, Math.max(0, v)));
+    setDot({ x: (pt.x / 120) * 100, y: (pt.y / 760) * 100 });
+  });
 
   useEffect(() => {
     const io = new IntersectionObserver(
@@ -36,6 +45,7 @@ export default function Journey() {
         <svg viewBox="0 0 120 760" preserveAspectRatio="none">
           <path d={d} stroke="color-mix(in srgb, #F9F8F2 14%, transparent)" strokeWidth="2" fill="none" vectorEffect="non-scaling-stroke" />
           <motion.path
+            ref={pathRef}
             d={d}
             stroke="#B8D3D8"
             strokeWidth="3"
@@ -45,11 +55,11 @@ export default function Journey() {
             style={{ pathLength: progress }}
           />
         </svg>
-        <motion.div
+        <div
           style={{
             position: 'absolute',
-            left: '50%',
-            top: dotY,
+            left: `${dot.x}%`,
+            top: `${dot.y}%`,
             width: 18,
             height: 18,
             marginLeft: -9,

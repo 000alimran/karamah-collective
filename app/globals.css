@@ -448,8 +448,6 @@ img {
   padding: 150px 0 90px;
   overflow: hidden;
   min-height: 100svh;
-  display: flex;
-  align-items: center;
 }
 .hero::after {
   content: '';
@@ -465,7 +463,10 @@ img {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
   gap: clamp(32px, 5vw, 72px);
-  align-items: center;
+  align-items: start;
+}
+.hero-grid > :first-child {
+  padding-top: clamp(0px, 4vw, 56px);
 }
 .hero h1 .soft {
   color: var(--cyan-35);
@@ -663,6 +664,9 @@ img {
   height: calc(100vh - 220px);
   align-self: start;
 }
+.journey-line > div {
+  transition: none;
+}
 .journey-line svg {
   width: 100%;
   height: 100%;
@@ -841,7 +845,7 @@ img {
 .program-card {
   display: flex;
   flex-direction: column;
-  min-height: 340px;
+  min-height: 290px;
   text-decoration: none;
   color: inherit;
   transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
@@ -1186,7 +1190,7 @@ img {
   align-items: center;
   gap: 48px;
 }
-.marquee-track span::after {
+.marquee-track > span > span::after {
   content: '';
   width: 34px;
   height: 20px;
@@ -1235,4 +1239,15 @@ html[data-calm='true'] .journey-step {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* Light panels inside dark sections keep dark buttons */
+.dark .chooser-panel .btn,
+.dark .meaning-card .btn {
+  --bg: var(--teal);
+  --fg: var(--ivory);
+}
+.card .badge {
+  align-self: flex-start;
+  width: fit-content;
 }
