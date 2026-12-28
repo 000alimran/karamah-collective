@@ -1,5 +1,6 @@
 'use client';
 import { motion } from 'framer-motion';
+import tidy from './Tidy';
 
 // Headline that rises line by line. The parent watches the viewport (the clipped lines themselves can't be seen by it).
 const line = {
@@ -15,7 +16,7 @@ export default function SplitReveal({ lines, as = 'h2', className, delay = 0, im
       {lines.map((l, i) => (
         <span className="split-line" key={i}>
           <motion.span variants={line} custom={i + delay / 0.09}>
-            {l}
+            {tidy(l)}
           </motion.span>
         </span>
       ))}

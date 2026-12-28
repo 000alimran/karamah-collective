@@ -194,8 +194,8 @@ svg {
 .split-line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.24em;
-  margin-bottom: -0.24em;
+  padding-bottom: 0.3em;
+  margin-bottom: -0.3em;
 }
 .split-line > span {
   display: inline-block;
@@ -1829,3 +1829,6 @@ html[data-calm='true'] .aurora span { animation: none; }
   .timeline li { padding: 4px 0 26px 28px; }
   .tl-arch { top: 6px; left: -11px; }
 }
+
+/* Page heroes: keep each scripted line on one row so the lines sit evenly. */
+.page-hero h1 { font-size: clamp(2.6rem, 5.4vw, 5.2rem); max-width: none; }
