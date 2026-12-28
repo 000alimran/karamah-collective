@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from 'framer-motion';
 import { journey } from '@/lib/content';
@@ -72,8 +72,17 @@ export default function DayJourney() {
   const hillB = useTransform(p, RANGE, hold(HILL_B));
   const ink = useTransform(p, [0, 0.73, 0.79, 1], [INK[0], INK[1], INK[3], INK[3]]);
   const starOpacity = useTransform(p, [0.73, 0.82], [0, 1]);
-  const sunX = useTransform(p, (v) => `calc(${48 + v * 38}vw)`);
-  const sunY = useTransform(p, (v) => `calc(${74 - Math.sin(Math.PI * Math.min(v, 0.5)) * 56}vh)`);
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 860px)');
+    const on = () => setNarrow(mq.matches);
+    on();
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+  // On phones the words sit low, so the sun keeps to the upper right.
+  const sunX = useTransform(p, (v) => (narrow ? `calc(${52 + v * 30}vw)` : `calc(${48 + v * 38}vw)`));
+  const sunY = useTransform(p, (v) => { const arc = Math.sin(Math.PI * Math.min(v, 0.5)); return narrow ? `calc(${30 - arc * 18}vh)` : `calc(${74 - arc * 56}vh)`; });
 
   // Switch the words at the midpoints between the sky stops, using the same
   // smoothed value as the colours so text and sky always agree.
