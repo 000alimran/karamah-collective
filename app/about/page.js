@@ -9,7 +9,7 @@ export const metadata = { title: 'About', description: 'Who we are and what guid
 export default function About() {
   return (
     <>
-      <section className="page-hero">
+      <section className="page-hero dark">
         <PatternField />
         <div className="container">
           <Reveal>

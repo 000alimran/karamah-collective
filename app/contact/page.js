@@ -8,7 +8,7 @@ export const metadata = { title: 'Contact', description: 'Ask a question, reques
 export default function Contact() {
   return (
     <>
-      <section className="page-hero">
+      <section className="page-hero dark">
         <div className="container">
           <Reveal>
             <p className="eyebrow">Contact</p>

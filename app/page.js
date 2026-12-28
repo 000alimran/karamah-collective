@@ -15,7 +15,7 @@ export default function Home() {
   const j = programs.janazah;
   return (
     <>
-      <section className="hero">
+      <section className="hero dark">
         <PatternField />
         <div className="container hero-grid">
           <Reveal>
@@ -139,7 +139,7 @@ export default function Home() {
 
       <section className="section">
         <div className="container">
-          <Reveal className="cta-band">
+          <Reveal className="cta-band dark">
             <PatternField />
             <p className="eyebrow">Get involved</p>
             <h2 style={{ maxWidth: '18ch' }}>Your time and skills can carry someone through.</h2>

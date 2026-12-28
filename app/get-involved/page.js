@@ -14,7 +14,7 @@ const WAYS = [
 export default function GetInvolved() {
   return (
     <>
-      <section className="page-hero">
+      <section className="page-hero dark">
         <PatternField />
         <div className="container">
           <Reveal>

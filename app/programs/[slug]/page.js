@@ -137,7 +137,7 @@ export default async function ProgramPage({ params }) {
 
   return (
     <>
-      <section className={`page-hero${p.calm ? ' calm' : ''}`}>
+      <section className={`page-hero dark${p.calm ? ' calm' : ''}`}>
         {!p.calm && <PatternField />}
         <div className="container">
           <Reveal>
@@ -207,7 +207,7 @@ export default async function ProgramPage({ params }) {
 
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">
-          <Reveal className="cta-band">
+          <Reveal className="cta-band dark">
             {!p.calm && <PatternField />}
             <h2 style={{ maxWidth: '20ch' }}>{p.calm ? 'We are here when you need us.' : 'Ready to take the next step?'}</h2>
             <p className="lead" style={{ marginBottom: 26 }}>
