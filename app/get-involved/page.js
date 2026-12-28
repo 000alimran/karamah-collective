@@ -18,7 +18,7 @@ export default function GetInvolved() {
         <div className="container">
           <Reveal>
             <p className="eyebrow">Get involved</p>
-            <h1>Built by the community, for the community.</h1>
+            <h1>Built by the community, for the community<span className="pn">.</span></h1>
             <p className="lead">Every initiative at Karamah grows because people choose to give something. Here is how you can be part of it.</p>
           </Reveal>
         </div>

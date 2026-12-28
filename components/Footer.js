@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { nav, site } from '@/lib/content';
+import { photos } from '@/lib/content';
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -47,6 +48,9 @@ export default function Footer() {
             We share community information and connections, not legal services. <Link href="/privacy">Privacy</Link>
           </span>
         </div>
+        <p className="footer-credits">
+          Placeholder photos from Unsplash, free under the Unsplash License: {Object.values(photos).map((x) => x.credit).join(', ')}. They will be replaced with Karamah’s own photos.
+        </p>
       </div>
     </footer>
   );

@@ -1,4 +1,4 @@
-import { Plus_Jakarta_Sans, Space_Grotesk } from 'next/font/google';
+import { Noto_Kufi_Arabic, Plus_Jakarta_Sans, Space_Grotesk } from 'next/font/google';
 import './globals.css';
 import CalmProvider from '@/components/CalmProvider';
 import SoundProvider from '@/components/SoundProvider';
@@ -9,6 +9,7 @@ import Footer from '@/components/Footer';
 import { site } from '@/lib/content';
 
 const display = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['500', '600', '700', '800'], style: ['normal', 'italic'], variable: '--font-display', display: 'swap' });
+const arabic = Noto_Kufi_Arabic({ subsets: ['arabic'], weight: ['400', '600', '800'], variable: '--font-arabic', display: 'swap' });
 const body = Space_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-body', display: 'swap' });
 
 // Preview build: keep it out of search engines until launch on the real domain.
@@ -22,11 +23,11 @@ export const metadata = {
   robots: IS_PREVIEW ? { index: false, follow: false } : { index: true, follow: true },
 };
 
-export const viewport = { themeColor: '#F8F4EC' };
+export const viewport = { themeColor: '#F9F8F2' };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`} data-calm="false">
+    <html lang="en" className={`${display.variable} ${body.variable} ${arabic.variable}`} data-calm="false">
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
         <CalmProvider>

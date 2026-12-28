@@ -2,11 +2,9 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
-import { programList } from '@/lib/content';
+import { photos, programList } from '@/lib/content';
 import Arrow from './Arrow';
-import { scenesBySlug } from './Scenes';
-
-const ART = { janazah: 'art-night', manarah: 'art-day', 'fajr-journal-club': 'art-dawn', 'neurodiverse-muslims': 'art-dusk' };
+import { ArchFrame, Ar } from './Arch';
 
 // Programs slide sideways while the section is pinned.
 export default function ProgramsRail() {
@@ -37,13 +35,12 @@ export default function ProgramsRail() {
         <div className="container rail-head">
           <div>
             <p className="eyebrow">Programs</p>
-            <h2 id="programs-title">One collective. <em>Four</em> ways we help.</h2>
+            <h2 id="programs-title">One collective<span className="pn">.</span> <em>Four</em> ways we help<span className="pn">.</span></h2>
           </div>
           <span className="rail-count" aria-hidden="true">0{count} / 0{programList.length}</span>
         </div>
         <motion.div className="rail-track" ref={track} style={{ x }}>
           {programList.map((p) => {
-            const Scene = scenesBySlug[p.slug];
             const night = p.slug === 'janazah';
             return (
               <Link key={p.slug} href={`/programs/${p.slug}`} className={`rail-panel${night ? ' night' : ''}`} data-cursor>
@@ -53,8 +50,9 @@ export default function ProgramsRail() {
                   <p>{p.lead}</p>
                   <span className="more">Explore {p.name} <Arrow /></span>
                 </div>
-                <div className={`art ${ART[p.slug]}`} style={{ color: night ? '#D3E5EA' : '#072D31' }}>
-                  <Scene />
+                <div className="art">
+                  <ArchFrame photo={photos[p.photo]} sizes={700} />
+                  <Ar className="rail-ar">{p.ar}</Ar>
                 </div>
               </Link>
             );

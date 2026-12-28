@@ -12,7 +12,7 @@ export default function Contact() {
         <div className="container">
           <Reveal>
             <p className="eyebrow">Contact</p>
-            <h1>Everyday questions. Thoughtful answers.</h1>
+            <h1>Everyday questions. Thoughtful answers<span className="pn">.</span></h1>
             <p className="lead">Write to us in your own words. We listen first, and we will be honest about how we can help.</p>
           </Reveal>
         </div>

@@ -1,11 +1,12 @@
+import tidy from '@/components/Tidy';
 import { notFound } from 'next/navigation';
 import Reveal from '@/components/Reveal';
 import SmartLink from '@/components/SmartLink';
 import Counter from '@/components/Counter';
 import MapDemo from '@/components/MapDemo';
 import SplitReveal from '@/components/SplitReveal';
-import { scenesBySlug } from '@/components/Scenes';
-import { programs } from '@/lib/content';
+import { ArchFrame, ArchRow, Ar } from '@/components/Arch';
+import { photos, programs } from '@/lib/content';
 
 export function generateStaticParams() {
   return Object.keys(programs).map((slug) => ({ slug }));
@@ -36,7 +37,7 @@ function Janazah({ p }) {
         <div className="container split">
           <Reveal>
             <p className="eyebrow">Our vision</p>
-            <h2>{p.vision}</h2>
+            <h2>{tidy(p.vision)}</h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="eyebrow">Our mission</p>
@@ -51,13 +52,14 @@ function Janazah({ p }) {
         <div className="container">
           <Reveal style={{ maxWidth: 720, marginBottom: 40 }}>
             <p className="eyebrow">The context in Finland</p>
-            <h2>Why this work matters now.</h2>
+            <h2>Why this work matters now<span className="pn">.</span></h2>
           </Reveal>
           <div className="grid-2" style={{ marginBottom: 28 }}>
             {p.stats.map((s) => (
               <Reveal key={s.label} className="card">
                 <div className="stat"><Counter value={s.value} suffix={s.suffix} /></div>
                 <p>{s.label}</p>
+                <p className="stat-source">Source: {s.source}</p>
               </Reveal>
             ))}
           </div>
@@ -69,7 +71,7 @@ function Janazah({ p }) {
         <div className="container">
           <Reveal style={{ maxWidth: 720, marginBottom: 40 }}>
             <p className="eyebrow">What families face</p>
-            <h2>The challenges we are working on.</h2>
+            <h2>The challenges we are working on<span className="pn">.</span></h2>
           </Reveal>
           <div className="grid-3">
             {p.challenges.map((c, i) => (
@@ -86,7 +88,7 @@ function Janazah({ p }) {
         <div className="container">
           <Reveal style={{ maxWidth: 720, marginBottom: 40 }}>
             <p className="eyebrow">What we are building</p>
-            <h2>Support, step by step.</h2>
+            <h2>Support, step by step<span className="pn">.</span></h2>
           </Reveal>
           <div className="grid-4">
             {p.building.map((b, i) => (
@@ -135,7 +137,6 @@ export default async function ProgramPage({ params }) {
   const { slug } = await params;
   const p = programs[slug];
   if (!p) notFound();
-  const Scene = scenesBySlug[slug];
 
   return (
     <>
@@ -149,11 +150,14 @@ export default async function ProgramPage({ params }) {
               <Ctas items={p.ctas} />
             </Reveal>
           </div>
-          <Reveal delay={0.2} className="scene" style={{ color: 'var(--cyan)' }}>
-            <Scene />
+          <Reveal delay={0.2} className="hero-arch">
+            <ArchFrame photo={photos[p.photo]} priority sizes={900} />
+            <Ar className="hero-arch-ar">{p.ar}</Ar>
           </Reveal>
         </div>
       </section>
+
+      <ArchRow count={40} />
 
       {slug === 'janazah' && <Janazah p={p} />}
 
@@ -163,7 +167,7 @@ export default async function ProgramPage({ params }) {
             <div className="container split" style={{ alignItems: 'center' }}>
               <Reveal>
                 <p className="eyebrow">Try it</p>
-                <h2>Find what you need, near you.</h2>
+                <h2>Find what you need, near you<span className="pn">.</span></h2>
                 <p className="lead">Tap a filter to see how Manarah narrows the map down. The live map has real places, prayer times and directions.</p>
               </Reveal>
               <Reveal delay={0.1}><MapDemo /></Reveal>
@@ -175,11 +179,11 @@ export default async function ProgramPage({ params }) {
 
       {slug === 'fajr-journal-club' && (
         <>
-          <section className="section" style={{ background: 'linear-gradient(180deg, var(--paper), var(--peach) 55%, var(--sky))' }}>
+          <section className="section dawn-band">
             <div className="container" style={{ maxWidth: 820, textAlign: 'center' }}>
               <Reveal>
                 <p className="eyebrow" style={{ justifyContent: 'center' }}>Fajr means dawn</p>
-                <h2>A quiet start, a steady habit.</h2>
+                <h2>A quiet start, a steady habit<span className="pn">.</span></h2>
                 <p className="lead" style={{ marginInline: 'auto' }}>Like the dawn prayer, the club is about small, steady beginnings. A few pages, a shared reflection, and a circle of sisters who keep each other going.</p>
               </Reveal>
             </div>
@@ -215,7 +219,7 @@ export default async function ProgramPage({ params }) {
         <div className="container">
           <Reveal className="cta-band dark">
             <img className="kaaf-bg" src="/brand/kaaf-ivory.png" alt="" aria-hidden="true" />
-            <h2 style={{ maxWidth: '20ch' }}>{p.calm ? 'We are here when you need us.' : 'Ready to take the next step?'}</h2>
+            <h2 style={{ maxWidth: '20ch' }}>{p.calm ? <>We are here when you need us<span className="pn">.</span></> : <>Ready to take the next step<span className="pn">?</span></>}</h2>
             <p className="lead" style={{ marginBottom: 26 }}>
               {p.calm ? 'Reach out in your own words. We will listen first and help you understand your options.' : 'Get in touch and we will point you to the right people.'}
             </p>

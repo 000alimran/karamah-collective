@@ -8,6 +8,7 @@
     "start": "next start"
   },
   "dependencies": {
+    "adhan": "^4.4.6",
     "framer-motion": "15.0.3",
     "lenis": "1.3.32",
     "next": "16.5.3",

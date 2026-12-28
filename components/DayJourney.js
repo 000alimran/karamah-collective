@@ -6,6 +6,8 @@ import { journey } from '@/lib/content';
 import { useCalm } from './CalmProvider';
 import Arrow from './Arrow';
 import { scenesBySlug } from './Scenes';
+import { Ar, archPath } from './Arch';
+import { now as nowInHelsinki } from '@/lib/prayer';
 
 // "Dignity at every step." One day, from Fajr to Isha. The sky changes as you scroll;
 // each part of the day introduces one program. The day ends at night with the Janazah Initiative.
@@ -14,12 +16,13 @@ const STOPS = [0.1, 0.37, 0.63, 0.9];
 // same point the words change, so no muddy in-between sky lingers.
 const RANGE = [0, 0.2, 0.27, 0.46, 0.54, 0.73, 0.8, 1];
 const hold = (a) => [a[0], a[0], a[1], a[1], a[2], a[2], a[3], a[3]];
-const SKY_TOP = ['#E7CFCB', '#CFE4EC', '#EED7BF', '#140F2F'];
-const SKY_BOTTOM = ['#F6E2CC', '#F5F1E7', '#E6C3AE', '#072D31'];
-const SUN = ['#F3B48A', '#FFF0C9', '#F1B877', '#F9F8F2'];
-const HILL_A = ['#C8D6D5', '#A8C8CA', '#B3A79A', '#0B3A3F'];
-const HILL_B = ['#A6C0C1', '#7FAAB0', '#8E8276', '#062226'];
-const INK = ['#072D31', '#072D31', '#072D31', '#F9F8F2'];
+// Brand colours only: Deep Indigo, Dark Teal, Dark Cyan, Deep Ocean Blue and Ivory, with their tints.
+const SKY_TOP = ['#1E1A45', '#CFE3EA', '#0E4E5C', '#140F2F'];
+const SKY_BOTTOM = ['#4F7488', '#F9F8F2', '#6FA3AE', '#072D31'];
+const SUN = ['#F1DCCB', '#FFF6DD', '#E8E6D6', '#F9F8F2'];
+const HILL_A = ['#2B4C5E', '#A8C8CA', '#0A4752', '#0B3A3F'];
+const HILL_B = ['#183647', '#7FAAB0', '#06333B', '#062226'];
+const INK = ['#F9F8F2', '#072D31', '#F9F8F2', '#F9F8F2'];
 
 const STARS = Array.from({ length: 60 }, (_, i) => {
   const r = (n) => {
@@ -34,7 +37,7 @@ function StaticDay() {
     <section className="section" aria-labelledby="day-title">
       <div className="container">
         <p className="eyebrow">Dignity at every step</p>
-        <h2 id="day-title">From Fajr to Isha, we are there.</h2>
+        <h2 id="day-title">From Fajr to Isha, we are there<span className="pn">.</span></h2>
         <div className="day-static">
           {journey.map((s) => {
             const Scene = scenesBySlug[s.slug];
@@ -70,9 +73,14 @@ export default function DayJourney() {
   const glow = useTransform(sun, (c) => `0 0 80px 30px ${c}66, 0 0 0 18px ${c}22`);
   const hillA = useTransform(p, RANGE, hold(HILL_A));
   const hillB = useTransform(p, RANGE, hold(HILL_B));
-  const ink = useTransform(p, [0, 0.73, 0.79, 1], [INK[0], INK[1], INK[3], INK[3]]);
-  const starOpacity = useTransform(p, [0.73, 0.82], [0, 1]);
+  const ink = useTransform(p, RANGE, hold(INK));
+  const starOpacity = useTransform(p, RANGE, hold([0.55, 0, 0.12, 1]));
   const [narrow, setNarrow] = useState(false);
+  const [live, setLive] = useState(null);
+  useEffect(() => {
+    const n = nowInHelsinki();
+    setLive({ period: n.period, name: n.current.name });
+  }, []);
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 860px)');
     const on = () => setNarrow(mq.matches);
@@ -119,7 +127,10 @@ export default function DayJourney() {
                   transition={i === index ? { duration: 0.55, delay: 0.22, ease: [0.22, 1, 0.36, 1] } : { duration: 0.2, ease: 'easeIn' }}
                   aria-hidden={i !== index}
                 >
-                  <div className="day-time">{st.time}</div>
+                  <div className="day-time">
+                    {st.time}
+                    {live && live.period === i && <span className="day-now"><i /> Now in Helsinki</span>}
+                  </div>
                   <h3>{st.title}</h3>
                   <p>{st.text}</p>
                   <Link className="day-pill" href={st.href} tabIndex={i === index ? 0 : -1}>
@@ -133,21 +144,31 @@ export default function DayJourney() {
             </div>
           </div>
           <div className="day-scene" style={{ display: 'grid' }}>
-            {journey.map((st, i) => {
-              const Sc = scenesBySlug[st.slug];
-              return (
-                <motion.div
-                  key={st.slug}
-                  style={{ gridArea: '1 / 1' }}
-                  initial={false}
-                  animate={{ opacity: i === index ? 1 : 0, scale: i === index ? 1 : 0.92, rotate: i === index ? 0 : -3 }}
-                  transition={i === index ? { duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] } : { duration: 0.22, ease: 'easeIn' }}
-                  aria-hidden={i !== index}
-                >
-                  <Sc />
-                </motion.div>
-              );
-            })}
+            {journey.map((st, i) => (
+              <motion.div
+                key={st.slug}
+                className="day-arch"
+                style={{ gridArea: '1 / 1' }}
+                initial={false}
+                animate={{ opacity: i === index ? 1 : 0, scale: i === index ? 1 : 0.94 }}
+                transition={i === index ? { duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] } : { duration: 0.22, ease: 'easeIn' }}
+                aria-hidden="true"
+              >
+                <svg viewBox="0 0 320 420">
+                  <motion.path
+                    d={archPath(20, 20, 280, 390)}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="3"
+                    initial={false}
+                    animate={{ pathLength: i === index ? 1 : 0 }}
+                    transition={{ duration: 1.2, delay: i === index ? 0.25 : 0, ease: [0.22, 1, 0.36, 1] }}
+                  />
+                  <path d={archPath(44, 44, 232, 366)} fill="none" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.5" />
+                </svg>
+                <Ar className="day-ar">{st.ar}</Ar>
+              </motion.div>
+            ))}
           </div>
         </div>
       </motion.div>
