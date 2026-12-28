@@ -65,7 +65,7 @@ export default function PrayerNow() {
         </div>
 
         <div className="pn-side">
-          <ArchFrame photo={photos.helsinkiHarbour} className="pn-photo" sizes={800} />
+          <ArchFrame photo={photos.finnishLake} className="pn-photo" sizes={800} />
           {state && (
             <div className="pn-seasons">
               <div>

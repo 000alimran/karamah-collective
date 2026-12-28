@@ -1644,7 +1644,7 @@ html[data-calm='true'] .ahero-story { display: none; }
 .pn-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
 .pn-clock { font-family: var(--font-display); font-weight: 800; font-size: clamp(5rem, 14vw, 11rem); line-height: 0.9; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; color: var(--ink); }
 .pn-date { color: var(--muted); margin: 10px 0 30px; }
-.pn-current { display: flex; align-items: center; gap: 22px; padding: 20px 26px; border-radius: 999px 999px 26px 26px / 120px 120px 26px 26px; background: var(--ink); color: var(--ivory); margin-bottom: 26px; }
+.pn-current { display: flex; align-items: center; gap: 22px; padding: 18px 28px; border-radius: 28px; background: var(--ink); color: var(--ivory); margin-bottom: 26px; }
 .pn-ar { font-size: clamp(2.2rem, 4vw, 3.4rem); color: var(--cyan-light); }
 .pn-current b { display: block; font-family: var(--font-display); font-size: 1.15rem; }
 .pn-current span { color: color-mix(in srgb, var(--ivory) 72%, transparent); }

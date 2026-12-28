@@ -113,8 +113,9 @@ export default function DayJourney() {
     return () => mq.removeEventListener('change', on);
   }, []);
   // On phones the words sit low, so the sun keeps to the upper right.
-  const sunX = useTransform(p, (v) => (narrow ? `calc(${52 + v * 30}vw)` : `calc(${48 + v * 38}vw)`));
-  const sunY = useTransform(p, (v) => { const arc = Math.sin(Math.PI * Math.min(v, 0.5)); return narrow ? `calc(${30 - arc * 18}vh)` : `calc(${74 - arc * 56}vh)`; });
+  const sunX = useTransform(p, (v) => (narrow ? `calc(${52 + v * 30}vw)` : `calc(${30 + v * 60}vw)`));
+  // On wide screens the sun travels across the top of the sky, clear of the words and the arch.
+  const sunY = useTransform(p, (v) => (narrow ? `calc(${30 - Math.sin(Math.PI * Math.min(v, 0.5)) * 18}vh)` : `calc(${26 - Math.sin(Math.PI * v) * 20}vh)`));
 
   // Switch the words at the midpoints between the sky stops, using the same
   // smoothed value as the colours so text and sky always agree.
